@@ -6,7 +6,7 @@ require (
 	codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v3 v3.0.0
 	github.com/hashicorp/go-version v1.9.0
 	github.com/lestrrat-go/jwx/v3 v3.5.0
-	github.com/mark3labs/mcp-go v1.6.0
+	github.com/mark3labs/mcp-go v1.7.0
 	go.uber.org/zap v1.28.0
 )
 
