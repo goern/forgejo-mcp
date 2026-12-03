@@ -34,6 +34,11 @@ var (
 		mcp.WithString("description", mcp.Description("Milestone description")),
 		mcp.WithString("state", mcp.Description("Milestone state (open|closed)"), mcp.DefaultString("open")),
 		mcp.WithString("due_on", mcp.Description("Milestone deadline (RFC3339, e.g. 2026-08-20T00:00:00Z)")),
+		mcp.WithTitleAnnotation("Create repository milestone"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(false),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	GetMilestoneTool = mcp.NewTool(
@@ -42,6 +47,11 @@ var (
 		mcp.WithString("owner", mcp.Required(), mcp.Description(params.Owner)),
 		mcp.WithString("repo", mcp.Required(), mcp.Description(params.Repo)),
 		mcp.WithNumber("id", mcp.Required(), mcp.Description("Milestone ID")),
+		mcp.WithTitleAnnotation("Get repository milestone"),
+		mcp.WithReadOnlyHintAnnotation(true),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	EditMilestoneTool = mcp.NewTool(
@@ -54,6 +64,11 @@ var (
 		mcp.WithString("description", mcp.Description("New milestone description")),
 		mcp.WithString("state", mcp.Description("New milestone state (open|closed)")),
 		mcp.WithString("due_on", mcp.Description("New deadline (RFC3339). The Forgejo API cannot clear an existing deadline, only replace it.")),
+		mcp.WithTitleAnnotation("Edit repository milestone"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	DeleteMilestoneTool = mcp.NewTool(
@@ -63,6 +78,11 @@ var (
 		mcp.WithString("repo", mcp.Required(), mcp.Description(params.Repo)),
 		mcp.WithNumber("id", mcp.Required(), mcp.Description("Milestone ID")),
 		mcp.WithString("delete_mode", mcp.Description("safe (default): refuse if issues are assigned and report count. force: delete unconditionally.")),
+		mcp.WithTitleAnnotation("Delete repository milestone"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(true),
+		mcp.WithIdempotentHintAnnotation(false),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 )
 
