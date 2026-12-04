@@ -40,6 +40,11 @@ var (
 		mcp.WithString("type", mcp.Required(), mcp.Description(params.PackageType)),
 		mcp.WithString("name", mcp.Required(), mcp.Description(params.PackageName)),
 		mcp.WithString("repo", mcp.Required(), mcp.Description(params.PackageRepo)),
+		mcp.WithTitleAnnotation("Link package to repository"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(false),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	UnlinkPackageTool = mcp.NewTool(
@@ -48,6 +53,11 @@ var (
 		mcp.WithString("owner", mcp.Required(), mcp.Description(params.Owner)),
 		mcp.WithString("type", mcp.Required(), mcp.Description(params.PackageType)),
 		mcp.WithString("name", mcp.Required(), mcp.Description(params.PackageName)),
+		mcp.WithTitleAnnotation("Unlink package from repository"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(false),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 )
 

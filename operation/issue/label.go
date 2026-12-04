@@ -43,6 +43,11 @@ var (
 		mcp.WithString("description", mcp.Description("Label description")),
 		mcp.WithBoolean("exclusive", mcp.Description(params.LabelExclusive)),
 		mcp.WithBoolean("is_archived", mcp.Description(params.LabelArchived)),
+		mcp.WithTitleAnnotation("Create repository label"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(false),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	EditRepoLabelTool = mcp.NewTool(
@@ -56,6 +61,11 @@ var (
 		mcp.WithString("description", mcp.Description("New label description")),
 		mcp.WithBoolean("exclusive", mcp.Description(params.LabelExclusive)),
 		mcp.WithBoolean("is_archived", mcp.Description(params.LabelArchived)),
+		mcp.WithTitleAnnotation("Edit repository label"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	DeleteRepoLabelTool = mcp.NewTool(
@@ -65,6 +75,11 @@ var (
 		mcp.WithString("repo", mcp.Required(), mcp.Description(params.Repo)),
 		mcp.WithNumber("id", mcp.Required(), mcp.Description("Label ID")),
 		mcp.WithString("delete_mode", mcp.Description("safe (default): refuse if in use and report count. force: delete unconditionally.")),
+		mcp.WithTitleAnnotation("Delete repository label"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(true),
+		mcp.WithIdempotentHintAnnotation(false),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	GetRepoLabelTool = mcp.NewTool(
@@ -73,6 +88,11 @@ var (
 		mcp.WithString("owner", mcp.Required(), mcp.Description(params.Owner)),
 		mcp.WithString("repo", mcp.Required(), mcp.Description(params.Repo)),
 		mcp.WithNumber("id", mcp.Required(), mcp.Description("Label ID")),
+		mcp.WithTitleAnnotation("Get repository label"),
+		mcp.WithReadOnlyHintAnnotation(true),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	CreateOrgLabelTool = mcp.NewTool(
@@ -84,6 +104,11 @@ var (
 		mcp.WithString("description", mcp.Description("Label description")),
 		mcp.WithBoolean("exclusive", mcp.Description(params.LabelExclusive)),
 		mcp.WithBoolean("is_archived", mcp.Description(params.LabelArchived)),
+		mcp.WithTitleAnnotation("Create organization label"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(false),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	EditOrgLabelTool = mcp.NewTool(
@@ -96,6 +121,11 @@ var (
 		mcp.WithString("description", mcp.Description("New label description")),
 		mcp.WithBoolean("exclusive", mcp.Description(params.LabelExclusive)),
 		mcp.WithBoolean("is_archived", mcp.Description(params.LabelArchived)),
+		mcp.WithTitleAnnotation("Edit organization label"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	DeleteOrgLabelTool = mcp.NewTool(
@@ -104,6 +134,11 @@ var (
 		mcp.WithString("org", mcp.Required(), mcp.Description("Organization name")),
 		mcp.WithNumber("id", mcp.Required(), mcp.Description("Label ID")),
 		mcp.WithString("delete_mode", mcp.Description("safe (default): refuse if in use and report count. force: delete unconditionally.")),
+		mcp.WithTitleAnnotation("Delete organization label"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(true),
+		mcp.WithIdempotentHintAnnotation(false),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	GetOrgLabelTool = mcp.NewTool(
@@ -111,6 +146,11 @@ var (
 		mcp.WithDescription("Get a single organization-level label by ID. Includes exclusive and is_archived (false is present, not omitted)."),
 		mcp.WithString("org", mcp.Required(), mcp.Description("Organization name")),
 		mcp.WithNumber("id", mcp.Required(), mcp.Description("Label ID")),
+		mcp.WithTitleAnnotation("Get organization label"),
+		mcp.WithReadOnlyHintAnnotation(true),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 )
 

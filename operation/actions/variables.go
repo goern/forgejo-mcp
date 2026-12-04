@@ -85,6 +85,11 @@ var (
 		mcp.WithString("repo", mcp.Description(params.Repo)),
 		mcp.WithNumber("page", mcp.Description(params.Page), mcp.DefaultNumber(1), mcp.Min(1)),
 		mcp.WithNumber("limit", mcp.Description(params.Limit), mcp.DefaultNumber(defaultActionVariablesLimit), mcp.Min(1), mcp.Max(maxActionVariablesLimit)),
+		mcp.WithTitleAnnotation("List action variables"),
+		mcp.WithReadOnlyHintAnnotation(true),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	GetActionVariableTool = mcp.NewTool(
@@ -95,6 +100,11 @@ var (
 		mcp.WithString("owner", mcp.Description(params.Owner)),
 		mcp.WithString("repo", mcp.Description(params.Repo)),
 		mcp.WithString("name", mcp.Required(), mcp.Description(params.VariableName)),
+		mcp.WithTitleAnnotation("Get action variable"),
+		mcp.WithReadOnlyHintAnnotation(true),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	CreateActionVariableTool = mcp.NewTool(
@@ -106,6 +116,11 @@ var (
 		mcp.WithString("repo", mcp.Description(params.Repo)),
 		mcp.WithString("name", mcp.Required(), mcp.Description(params.VariableName)),
 		mcp.WithString("data", mcp.Required(), mcp.Description(params.VariableData)),
+		mcp.WithTitleAnnotation("Create action variable"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(false),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	UpdateActionVariableTool = mcp.NewTool(
@@ -117,6 +132,11 @@ var (
 		mcp.WithString("repo", mcp.Description(params.Repo)),
 		mcp.WithString("name", mcp.Required(), mcp.Description(params.VariableName)),
 		mcp.WithString("data", mcp.Required(), mcp.Description(params.VariableData)),
+		mcp.WithTitleAnnotation("Update action variable"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	DeleteActionVariableTool = mcp.NewTool(
@@ -127,6 +147,11 @@ var (
 		mcp.WithString("owner", mcp.Description(params.Owner)),
 		mcp.WithString("repo", mcp.Description(params.Repo)),
 		mcp.WithString("name", mcp.Required(), mcp.Description(params.VariableName)),
+		mcp.WithTitleAnnotation("Delete action variable"),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(true),
+		mcp.WithIdempotentHintAnnotation(false),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 )
 
