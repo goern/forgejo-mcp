@@ -55,7 +55,7 @@ var (
 		mcp.WithString("name", mcp.Required(), mcp.Description(params.PackageName)),
 		mcp.WithTitleAnnotation("Unlink package from repository"),
 		mcp.WithReadOnlyHintAnnotation(false),
-		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(true),
 		mcp.WithIdempotentHintAnnotation(false),
 		mcp.WithOpenWorldHintAnnotation(false),
 	)

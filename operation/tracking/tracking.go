@@ -153,7 +153,7 @@ var (
 		mcp.WithNumber("index", mcp.Required(), mcp.Description(indexDescIssueOrPR)),
 		mcp.WithTitleAnnotation("Cancel issue stopwatch"),
 		mcp.WithReadOnlyHintAnnotation(false),
-		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(true),
 		mcp.WithIdempotentHintAnnotation(false),
 		mcp.WithOpenWorldHintAnnotation(false),
 	)

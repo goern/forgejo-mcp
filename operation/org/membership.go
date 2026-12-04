@@ -53,7 +53,7 @@ var (
 		mcp.WithString("user", mcp.Required(), mcp.Description(params.User)),
 		mcp.WithTitleAnnotation("Remove organization member"),
 		mcp.WithReadOnlyHintAnnotation(false),
-		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(true),
 		mcp.WithIdempotentHintAnnotation(false),
 		mcp.WithOpenWorldHintAnnotation(false),
 	)

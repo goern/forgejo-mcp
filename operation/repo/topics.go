@@ -52,8 +52,8 @@ var (
 		mcp.WithString("topics", mcp.Required(), mcp.Description("Repository topics (comma-separated). Empty string clears all topics.")),
 		mcp.WithTitleAnnotation("Set repository topics"),
 		mcp.WithReadOnlyHintAnnotation(false),
-		mcp.WithDestructiveHintAnnotation(false),
-		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithDestructiveHintAnnotation(true),
+		mcp.WithIdempotentHintAnnotation(false),
 		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
