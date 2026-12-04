@@ -105,6 +105,13 @@ var MyTool = mcp.NewTool(
     mcp.WithString("owner", mcp.Required(), mcp.Description(params.Owner)),
     mcp.WithString("repo", mcp.Required(), mcp.Description(params.Repo)),
     mcp.WithNumber("limit", mcp.Description("Page size"), mcp.DefaultNumber(20)),
+
+    // Annotations (required — see rubric below)
+    mcp.WithTitleAnnotation("My tool"),
+    mcp.WithReadOnlyHintAnnotation(false),
+    mcp.WithDestructiveHintAnnotation(false),
+    mcp.WithIdempotentHintAnnotation(true),
+    mcp.WithOpenWorldHintAnnotation(false),
 )
 
 // Handler function
@@ -124,6 +131,59 @@ func MyToolFn(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult
     return to.TextResult(result)
 }
 ```
+
+#### Tool Annotations Are Required
+
+Every `mcp.NewTool()` MUST declare accurate annotations. They are hints, but
+clients act on them: plan mode in ZCode/Claude Code only runs tools marked
+`readOnlyHint=true`. Worse, `mcp-go`'s `NewTool` silently pre-fills
+`readOnlyHint=false, destructiveHint=true` — the spec defaults — so an
+unannotated tool advertises itself as a destructive write.
+
+Classification rubric:
+
+| Class | Hints | Typical tools |
+| ----- | ----- | ------------- |
+| Read-only | `readOnly=true, destructive=false, idempotent=true` | `list_*`, `get_*`, `search_*`, `download_*_attachment`, `check_*` |
+| Mutating | `readOnly=false, destructive=false` | `create_*`, `edit_*`/`update_*`, `add_*`, `fork_repo`, `issue_state_change`, `start_issue_stopwatch`, `stop_issue_stopwatch` |
+| Destructive | `readOnly=false, destructive=true, idempotent=false` | `delete_*`, `remove_*`, `unlink_package`, `set_repo_topics`, `cancel_issue_stopwatch`, `reset_issue_time`, `change_files`, `merge_pull_request`, `create_or_update_*_action_secret` |
+
+Rules that cut across the classes:
+
+- `openWorldHint=false` on every tool — all tools target the single
+  configured Forgejo instance.
+- `idempotentHint=true` on a mutating tool only when replaying the same call
+  has no additional effect: in-place edits, label add, mark-as-read,
+  same-state transitions. `false` for creates, comments, uploads, merges,
+  and git-content writes (`create_file`, `update_file`, `update_wiki_page` —
+  a replay can create another commit).
+- `destructiveHint=true` is for operations that may destroy or irrecoverably
+  lose data. Three shapes qualify:
+  - removals and discards — `delete_*`, `remove_*` (including revoking
+    access), `unlink_package`, `reset_issue_time`, `cancel_issue_stopwatch`
+    (the running time is lost), and the replace-all `set_repo_topics` (it
+    drops every topic not passed; an empty value clears them);
+  - unrecoverable overwrites — `create_or_update_*_action_secret`: Forgejo
+    never returns a secret's value, so overwriting one loses the old value
+    for good, and the tool cannot tell a create from an overwrite;
+    `destructive=true` is what makes clients ask for confirmation here, and
+    the class pairs it with `idempotent=false` — deliberately conservative
+    for a secrets write, even though replaying identical arguments would
+    converge;
+  - hard-to-undo writes — `merge_pull_request`: undoing a merge means a new
+    revert commit re-touching main (and `delete_branch_after_merge` can drop
+    the head branch entirely), and clients that gate confirmation on
+    `destructiveHint` should prompt before merging; it is non-idempotent
+    because replaying on an already-merged PR errors, and an error is not a
+    side effect.
+  Overwriting ordinary state in place — `edit_*`/`update_*` — stays
+  mutating, not destructive: the tool's subject survives and the same
+  arguments reach the same state.
+- Add the tool to the golden lists in
+  [operation/tool_annotations_test.go](operation/tool_annotations_test.go)
+  (class list, plus `wantMutatingIdempotent` if replay-safe). The test fails
+  on an unclassified tool or hints that contradict the class, which keeps the
+  annotation layer honest as tools evolve.
 
 ### Step 3: Register the Tool
 
