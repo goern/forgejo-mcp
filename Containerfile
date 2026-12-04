@@ -1,4 +1,4 @@
-FROM quay.io/hummingbird/go:1.27.4-builder@sha256:a4e36e85956e85cb9f5cc2b10c2b06b7763f49e3caff9cf8681e0e2109822012 AS build
+FROM quay.io/hummingbird/go:1.27.4-builder@sha256:e3485a65ec792761a96c6305886141ddc8e70e9aefcab781d5c7fd5b3de526aa AS build
 
 # Version is injected at build time; the container has no usable .git to derive
 # it from (see `make container`). Defaults to "dev" for plain `podman build`.
