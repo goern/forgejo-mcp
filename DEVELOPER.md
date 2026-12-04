@@ -145,21 +145,24 @@ Classification rubric:
 | Class | Hints | Typical tools |
 | ----- | ----- | ------------- |
 | Read-only | `readOnly=true, destructive=false, idempotent=true` | `list_*`, `get_*`, `search_*`, `download_*_attachment`, `check_*` |
-| Mutating | `readOnly=false, destructive=false` | `create_*`, `edit_*`/`update_*`, `add_*`, `remove_*`, `set_*`, `fork_repo`, `issue_state_change`, stopwatch controls |
-| Destructive | `readOnly=false, destructive=true, idempotent=false` | `delete_*`, `reset_issue_time`, `merge_pull_request`, `create_or_update_*_action_secret` |
+| Mutating | `readOnly=false, destructive=false` | `create_*`, `edit_*`/`update_*`, `add_*`, `fork_repo`, `issue_state_change`, `start_issue_stopwatch`, `stop_issue_stopwatch` |
+| Destructive | `readOnly=false, destructive=true, idempotent=false` | `delete_*`, `remove_*`, `unlink_package`, `set_repo_topics`, `cancel_issue_stopwatch`, `reset_issue_time`, `change_files`, `merge_pull_request`, `create_or_update_*_action_secret` |
 
 Rules that cut across the classes:
 
 - `openWorldHint=false` on every tool — all tools target the single
   configured Forgejo instance.
 - `idempotentHint=true` on a mutating tool only when replaying the same call
-  has no additional effect: in-place edits, label add/remove, mark-as-read,
+  has no additional effect: in-place edits, label add, mark-as-read,
   same-state transitions. `false` for creates, comments, uploads, merges,
   and git-content writes (`create_file`, `update_file`, `update_wiki_page` —
   a replay can create another commit).
 - `destructiveHint=true` is for operations that may destroy or irrecoverably
   lose data. Three shapes qualify:
-  - removals — `delete_*`, `reset_issue_time`;
+  - removals and discards — `delete_*`, `remove_*` (including revoking
+    access), `unlink_package`, `reset_issue_time`, `cancel_issue_stopwatch`
+    (the running time is lost), and the replace-all `set_repo_topics` (it
+    drops every topic not passed; an empty value clears them);
   - unrecoverable overwrites — `create_or_update_*_action_secret`: Forgejo
     never returns a secret's value, so overwriting one loses the old value
     for good, and the tool cannot tell a create from an overwrite;
@@ -173,7 +176,7 @@ Rules that cut across the classes:
     `destructiveHint` should prompt before merging; it is non-idempotent
     because replaying on an already-merged PR errors, and an error is not a
     side effect.
-  Overwriting ordinary state in place — `edit_*`, `set_repo_topics` — stays
+  Overwriting ordinary state in place — `edit_*`/`update_*` — stays
   mutating, not destructive: the tool's subject survives and the same
   arguments reach the same state.
 - Add the tool to the golden lists in
