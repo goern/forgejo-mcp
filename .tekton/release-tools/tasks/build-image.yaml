@@ -43,7 +43,7 @@ spec:
       description: Full image reference (tag@digest) of the built image.
   steps:
     - name: build
-      image: quay.io/buildah/stable:v1.46.1@sha256:c252a310e3554face522db705b3b501132a80d30ce75c011ef6187a96f34db6e
+      image: quay.io/buildah/stable:v1.46.1@sha256:c3d8e60abb6f380a8b15ef533f6a90a379458502c17b84c385ac12c551da32ad
       securityContext:
         privileged: true
       workingDir: $(workspaces.source.path)
