@@ -15,7 +15,7 @@ COPY . .
 
 RUN CGO_ENABLED=0 GOOS=linux make build VERSION="${VERSION}"
 
-FROM quay.io/hummingbird/core-runtime:2.43@sha256:6e28c6b2a47f5198d1c53f0f0b20b6fd17cfa086e93644d76aeeb68fb06473e0
+FROM quay.io/hummingbird/core-runtime:2.43@sha256:9886d01388bed8403de717dceeb1deedcbab60f736c5f2547949231036284f60
 
 WORKDIR /app
 
