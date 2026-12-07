@@ -1,3 +1,9 @@
+## [3.7.1](https://git.b4mad.industries/agentic-forges/forgejo-mcp/compare/v3.7.0...v3.7.1) (2026-12-07)
+
+### :repeat: CI
+
+* 📌 repin buildah to v1.43.5 in the release-tools image tasks ([8f9c42d](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/8f9c42d982806d2be28c407b46cb916699e583fb)), closes [#758](https://git.b4mad.industries/agentic-forges/forgejo-mcp/issues/758) [#779](https://git.b4mad.industries/agentic-forges/forgejo-mcp/issues/779) [#808](https://git.b4mad.industries/agentic-forges/forgejo-mcp/issues/808)
+
 ## [3.7.0](https://git.b4mad.industries/agentic-forges/forgejo-mcp/compare/v3.6.0...v3.7.0) (2026-12-07)
 
 ### :sparkles: Features
