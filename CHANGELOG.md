@@ -1,3 +1,47 @@
+## [3.7.0](https://git.b4mad.industries/agentic-forges/forgejo-mcp/compare/v3.6.0...v3.7.0) (2026-12-07)
+
+### :sparkles: Features
+
+* **tools:** annotate the Actions secrets tools and settle the review's classification calls ([fff32f0](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/fff32f0364ae162154686df99555cda71dd60dcf)), closes [#605](https://git.b4mad.industries/agentic-forges/forgejo-mcp/issues/605)
+* **tools:** annotate the tools added in 3.5.0 and 3.6.0 ([1aa2472](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/1aa2472b4c8ea78bee8673dec4a195865efa9b35))
+* **tools:** classify change_files per the annotation rubric ([d47fb95](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/d47fb952587dbb43b8ae91ad4929eb4f49372de9)), closes [#628](https://git.b4mad.industries/agentic-forges/forgejo-mcp/issues/628)
+* **tools:** declare accurate MCP annotations and titles on every tool ([6b460a5](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/6b460a5149a5d12099dcec8c7d523823c63188b7))
+
+### :bug: Fixes
+
+* **deps:** update module github.com/hashicorp/go-version to v1.9.0 ([312e89e](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/312e89ef41bf4951176c1811d5a8b274d27b62f2))
+* **deps:** update module github.com/lestrrat-go/jwx/v3 to v3.5.0 ([c031640](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/c0316409fcd1fb46121826d1ca88425ef14b03b4))
+* **deps:** update module github.com/lestrrat-go/jwx/v3 to v3.5.1 ([7c7091f](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/7c7091fa4c18257bab3d189814e2f6d6f8f5f119))
+* **deps:** update module github.com/mark3labs/mcp-go to v1.7.0 ([c16fa03](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/c16fa03535bb0b3d4cfe81a6ed00ede4f0a8b7dc))
+* **deps:** update module github.com/mark3labs/mcp-go to v1.8.0 ([b487b8c](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/b487b8cb0b3de09e53516a3ed3339f5a3743d694))
+* **tools:** 🐛 mark the removal tools destructive ([f87dbec](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/f87dbec128b9420fc4aa74cad55ea25b75cf0774)), closes [#633](https://git.b4mad.industries/agentic-forges/forgejo-mcp/issues/633) [#633](https://git.b4mad.industries/agentic-forges/forgejo-mcp/issues/633) [#793](https://git.b4mad.industries/agentic-forges/forgejo-mcp/issues/793)
+
+### :white_check_mark: Tests
+
+* **tools:** pin wantMutatingIdempotent to the mutating golden list ([105f618](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/105f618b653ac7526fe96018924b7a28c7f90015))
+
+### :repeat: Chore
+
+* **deps:** update quay.io/buildah/stable:v1.46.1 docker digest to c3d8e60 ([bff7cdf](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/bff7cdf5a74c449969990b641b4e41de27d2af83))
+* **deps:** update quay.io/hummingbird/core-runtime:2.43 docker digest to 082e60c ([2bc5c5e](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/2bc5c5ed148e4dd4cfdec5adef03fa46015bc57c))
+* **deps:** update quay.io/hummingbird/core-runtime:2.43 docker digest to 25c0df4 ([73491c9](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/73491c913a80b42b3a87f7213034911d8cc2a542))
+* **deps:** update quay.io/hummingbird/core-runtime:2.43 docker digest to 6e28c6b ([614222f](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/614222f2e4a8e9623208645a7a9b06ad946ce7f6))
+* **deps:** update quay.io/hummingbird/core-runtime:2.43 docker digest to b89211e ([6d5e06b](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/6d5e06b54a8795c62dbfd3d2a0ec91018279f6c8))
+* **deps:** update quay.io/hummingbird/core-runtime:2.43 docker digest to c1ca8c9 ([61fcd93](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/61fcd93297ab0baef7665997b5609cded294eb02))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to 17a736b ([0402f44](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/0402f440247099c14cff6df308431bd599b2443a))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to 3012987 ([c6f1b4d](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/c6f1b4db958c7c9cc789c38d555d27679f76b48f))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to 3676bcd ([50c492b](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/50c492b4a209e40f5e8d0beefa5a249a8ddb8cb1))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to 36a641f ([eb3d904](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/eb3d904938ff2f1df98edf73746dff14a0f8b965))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to 411b34d ([26ecd88](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/26ecd88a174dd762e25bfd1b72e187df24db2fc5))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to 82bf3a9 ([26ce5d4](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/26ce5d4937e68fea54321d189320452103e541e9))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to 8c1ce6e ([d909986](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/d9099862eb4910c75a1b899956f8ce2411b55a33))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to a4e36e8 ([4ec3622](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/4ec362255a2f004fd1732ab283c2a20a1834e577))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to c9efaab ([991e1d1](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/991e1d1e3e0158427274ef69c2c6c97656494916))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to e053097 ([796b59f](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/796b59f6baf0144b74a3d218f3f748fc3ad54e32))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to e3485a6 ([e0bde52](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/e0bde52f08d8f6913555d3b8bac8ac7c143f8623))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to e908fdb ([1aaa3cd](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/1aaa3cd32eb4bdc1ff8c56aa3b95e9fb86b722f0))
+* **deps:** update quay.io/hummingbird/go:1.27.4-builder docker digest to f110196 ([6007ef6](https://git.b4mad.industries/agentic-forges/forgejo-mcp/commit/6007ef64fa31794549b14bd139e2890eeb90f0ab))
+
 ## [3.6.0](https://git.b4mad.industries/agentic-forges/forgejo-mcp/compare/v3.5.0...v3.6.0) (2026-11-26)
 
 ### :sparkles: Features
