@@ -125,10 +125,11 @@
             ]
         },
         {
-            "description": "buildah builds and pushes every release image, and PR CI never runs it: a bad buildah only shows up when a tag is cut. 1.43.5 -> 1.46.1 was a minor bump and broke the v3.5.0 image build, so no buildah update is automerged, not even a digest. A human cuts a test release or runs the image tasks first.",
+            "description": "buildah builds and pushes every release image, and PR CI never runs it: a bad buildah only shows up when a tag is cut. 1.43.5 -> 1.46.1 was a minor bump and broke the v3.5.0 image build, so no buildah update is automerged, not even a digest. A human cuts a test release or runs the image tasks first. allowedVersions holds it on 1.43.x: on 2026-11-22 a Renovate PR moved the pin straight back to 1.46.1, and the v3.6.0 and v3.7.0 image builds then failed because quay had deleted the pinned 1.46.1 digests (TaskRunImagePullFailed, #808). Lift the cap only after a test release on the newer buildah.",
             "matchPackageNames": [
                 "quay.io/buildah/stable"
             ],
+            "allowedVersions": "/^v1\\.43\\./",
             "automerge": false,
             "labels": [
                 "Kind/Enhancement",
