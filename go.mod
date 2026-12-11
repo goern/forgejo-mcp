@@ -6,7 +6,7 @@ require (
 	codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v3 v3.0.0
 	github.com/hashicorp/go-version v1.9.0
 	github.com/lestrrat-go/jwx/v3 v3.5.1
-	github.com/mark3labs/mcp-go v1.8.0
+	github.com/mark3labs/mcp-go v1.9.0
 	go.uber.org/zap v1.28.0
 )
 
@@ -52,4 +52,5 @@ require (
 	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/time v0.14.0 // indirect
 )
