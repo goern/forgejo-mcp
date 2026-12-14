@@ -52,3 +52,4 @@ references/labels-cache.md
 
 # Beads / Dolt files (added by bd init)
 *.gate.lock*
+.mcp.json
