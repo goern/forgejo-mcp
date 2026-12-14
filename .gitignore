@@ -30,11 +30,6 @@ Thumbs.db
 
 .social-media/
 
-# Beads / Dolt files (added by bd init)
-.dolt/
-*.db
-.beads-credential-key
-
 # Python bytecode cache
 __pycache__/
 worktrees/
@@ -44,12 +39,13 @@ worktrees/
 secrets/
 .~decrypted*.enc.yaml
 
-.mcp.json
 references/labels-cache.md
 
 # Beads / Dolt files (added by bd init)
+.dolt/
 .beads/proxieddb/
-
-# Beads / Dolt files (added by bd init)
+.beads-credential-key
 *.gate.lock*
+
 .mcp.json
+mise.local.toml
